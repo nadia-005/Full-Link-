@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Full Link - عرض الخدمة</title>
+<style>
+  :root{
+    --bg: linear-gradient(135deg, #1f66a6 0%, #2563eb 100%);
+    --white: #fff;
+    --accent: #22c55e;
+    --card-bg: #f8fafc;
+    --text-dark: #0f172a;
+    --border: #e2e8f0;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: slideInDown 1s ease-out;
+  }
+  
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+  
+  .logo {
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    color: var(--bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .subtitle {
+    font-size: clamp(18px, 3vw, 24px);
+    opacity: 0.95;
+    font-weight: 400;
+  }
+  
+  .main-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px;
+    color: var(--text-dark);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+    animation: slideInUp 1s ease-out 0.3s both;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .main-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 3s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+  }
+  
+  .service-title {
+    font-size: clamp(24px, 4vw, 32px);
+    margin-bottom: 16px;
+    color: var(--text-dark);
+    font-weight: 700;
+  }
+  
+  .service-description {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #64748b;
+    line-height: 1.7;
+  }
+  
+  .features {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+  
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--text-dark);
+    opacity: 0;
+    animation: fadeInLeft 0.6s ease-out forwards;
+  }
+  
+  .features li:nth-child(1) { animation-delay: 0.8s; }
+  .features li:nth-child(2) { animation-delay: 1s; }
+  .features li:nth-child(3) { animation-delay: 1.2s; }
+  .features li:nth-child(4) { animation-delay: 1.4s; }
+  .features li:nth-child(5) { animation-delay: 1.6s; }
+  
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  
+  .cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), #16a34a);
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 32px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: buttonGlow 2s ease-in-out infinite alternate;
+  }
+  
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  .cta-button:hover::before {
+    left: 100%;
+  }
+  
+  .cta-button:hover {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(34, 197, 94, 0.5);
+  }
+  
+  @keyframes buttonGlow {
+    0% { box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3); }
+    100% { box-shadow: 0 4px 25px rgba(34, 197, 94, 0.6); }
+  }
+  
+  .special-offer {
+    margin-top: 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: 12px;
+    color: #92400e;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid #f59e0b;
+  }
+  
+  .mockup {
+    background: white;
+    border-radius: 20px;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    animation: slideInRight 1s ease-out 0.6s both;
+  }
+  
+  .mockup:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  
+  .mockup-browser {
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+  }
+  
+  .browser-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+  }
+  
+  .browser-dots span:first-child { background: #ef4444; }
+  .browser-dots span:nth-child(2) { background: #f59e0b; }
+  .browser-dots span:last-child { background: #22c55e; }
+  
+  .browser-url {
+    background: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    flex: 1;
+  }
+  
+  .mockup-content {
+    padding: 24px;
+    text-align: center;
+  }
+  
+  .mockup-logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f66a6;
+    margin-bottom: 12px;
+  }
+  
+  .mockup-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+  
+  .mockup-text {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  
+  .mockup-text.short {
+    font-weight: 600;
+    color: #1f66a6;
+    margin-bottom: 16px;
+  }
+  
+  .mockup-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  
+  .mockup-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+  }
+  
+  .mockup-btn.whatsapp {
+    background: #22c55e;
+  }
+  
+  .mockup-btn.call {
+    background: #3b82f6;
+  }
+  
+  .mockup-features {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  
+  .feature-item {
+    font-size: 10px;
+    color: #22c55e;
+    font-weight: 500;
+  }
+  
+  .floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  
+  .floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    animation: float 8s ease-in-out infinite;
+    backdrop-filter: blur(2px);
+  }
+  
+  .circle-1 {
+    width: 120px;
+    height: 120px;
+    top: 15%;
+    right: 8%;
+    animation-delay: 0s;
+    background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(59,130,246,0.1));
+  }
+  
+  .circle-2 {
+    width: 80px;
+    height: 80px;
+    top: 65%;
+    right: 3%;
+    animation-delay: 3s;
+    background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(34,197,94,0.1));
+  }
+  
+  .circle-3 {
+    width: 60px;
+    height: 60px;
+    top: 35%;
+    left: 5%;
+    animation-delay: 6s;
+    background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(245,158,11,0.1));
+  }
+  
+  .circle-4 {
+    width: 40px;
+    height: 40px;
+    top: 80%;
+    left: 15%;
+    animation-delay: 1.5s;
+    background: linear-gradient(135deg, rgba(236,72,153,0.1), rgba(139,92,246,0.1));
+  }
+  
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0px) rotate(0deg) scale(1); 
+      opacity: 0.6;
+    }
+    33% { 
+      transform: translateY(-30px) rotate(120deg) scale(1.1); 
+      opacity: 0.8;
+    }
+    66% { 
+      transform: translateY(-15px) rotate(240deg) scale(0.9); 
+      opacity: 0.4;
+    }
+  }
+  
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  
+  /* Mobile First Responsive Design */
+  @media (max-width: 480px) {
+    .container {
+      padding: 20px 10px;
+    }
+    
+    .header {
+      margin-bottom: 30px;
+    }
+    
+    .brand {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .logo {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+    
+    h1 {
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+    }
+    
+    .main-card {
+      padding: 20px 15px;
+      border-radius: 16px;
+    }
+    
+    .content-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    
+    .service-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    
+    .service-description {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .features {
+      margin-bottom: 20px;
+    }
+    
+    .features li {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    
+    .check-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 10px;
+    }
+    
+    .cta-button {
+      font-size: 16px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .special-offer {
+      font-size: 14px;
+      padding: 12px;
+      margin-top: 15px;
+    }
+    
+    .mockup {
+      border-radius: 16px;
+    }
+    
+    .mockup-content {
+      padding: 16px;
+    }
+    
+    .mockup-logo {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    
+    .mockup-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    
+    .mockup-text {
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    
+    .mockup-buttons {
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    
+    .mockup-btn {
+      padding: 4px 8px;
+      font-size: 9px;
+    }
+    
+    .feature-item {
+      font-size: 9px;
+    }
+    
+    .floating-circle {
+      display: none;
+    }
+  }
+  
+  @media (min-width: 481px) and (max-width: 768px) {
+    .container {
+      padding: 30px 15px;
+    }
+    
+    .header {
+      margin-bottom: 40px;
+    }
+    
+    .brand {
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+    
+    .logo {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+    
+    h1 {
+      font-size: 28px;
+    }
+    
+    .subtitle {
+      font-size: 18px;
+    }
+    
+    .main-card {
+      padding: 30px 25px;
+      border-radius: 20px;
+    }
+    
+    .content-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    
+    .service-title {
+      font-size: 24px;
+    }
+    
+    .service-description {
+      font-size: 17px;
+    }
+    
+    .features li {
+      font-size: 15px;
+    }
+    
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+    }
+    
+    .cta-button {
+      font-size: 17px;
+      padding: 15px 28px;
+      border-radius: 14px;
+    }
+    
+    .special-offer {
+      font-size: 15px;
+      padding: 14px;
+    }
+    
+    .mockup-content {
+      padding: 20px;
+    }
+    
+    .circle-1, .circle-2 {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .circle-3, .circle-4 {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+      padding: 35px 20px;
+    }
+    
+    .main-card {
+      padding: 35px 30px;
+    }
+    
+    .content-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+    }
+    
+    .service-title {
+      font-size: 26px;
+    }
+    
+    .cta-button {
+      padding: 15px 30px;
+    }
+  }
+  
+  @media (min-width: 1025px) {
+    .content-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+  }
+  
+  /* Touch device optimizations */
+  @media (hover: none) and (pointer: coarse) {
+    .cta-button {
+      padding: 18px 32px;
+      font-size: 18px;
+    }
+    
+    .mockup:hover {
+      transform: none;
+    }
+    
+    .cta-button:hover {
+      transform: none;
+    }
+  }
+  
+  /* High DPI displays */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo {
+      border-width: 1px;
+    }
+    
+    .main-card {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="floating-elements">
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+    <div class="floating-circle circle-4"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🔗</div>
+        <span>FULL LINK</span>
+      </div>
+      <h1>عميلك يحتاج يوصل بسهولة…</h1>
+      <p class="subtitle">خلّي كل شغلك في صفحة واحدة منظّمة وجاهزة</p>
+    </header>
+
+    <main class="main-card">
+      <div class="content-grid">
+        <div class="content">
+          <h2 class="service-title">تصميم صفحات هبوط احترافية</h2>
+          <p class="service-description">
+            تصميم متجاوب + ربط واتساب + أساسيات SEO + تسليم خلال 72 ساعة
+          </p>
+          
+          <ul class="features">
+            <li>
+              <span class="check-icon">✓</span>
+              تصميم نظيف يركّز على التحويل
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              عناصر موثوقية وتتبّع أداء
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              دعم سريع ومتواصل
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              تحسين محركات البحث
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              ربط مباشر بالواتساب
+            </li>
+          </ul>
+          
+          <a href="https://wa.me/218931101727" target="_blank" class="cta-button">
+            اطلب الآن عبر الواتساب
+          </a>
+          
+          <div class="special-offer">
+            🎯 عرض خاص لأول 3 عملاء — تسليم خلال 72 ساعة
+          </div>
+        </div>
+        
+        <div class="mockup">
+          <div class="mockup-browser">
+            <div class="browser-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="browser-url">www.yoursite.com</div>
+          </div>
+          
+          <div class="mockup-content">
+            <div class="mockup-logo">🏢 شركتك</div>
+            <div class="mockup-title">مرحباً بك في موقعنا</div>
+            <div class="mockup-text">نحن نقدم أفضل الخدمات</div>
+            <div class="mockup-text short">اتصل بنا الآن</div>
+            
+            <div class="mockup-buttons">
+              <div class="mockup-btn whatsapp">📱 واتساب</div>
+              <div class="mockup-btn call">📞 اتصال</div>
+            </div>
+            
+            <div class="mockup-features">
+              <div class="feature-item">✓ خدمة سريعة</div>
+              <div class="feature-item">✓ جودة عالية</div>
+              <div class="feature-item">✓ أسعار مناسبة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f4375537b63c3d',t:'MTc1NTIxMzk3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
